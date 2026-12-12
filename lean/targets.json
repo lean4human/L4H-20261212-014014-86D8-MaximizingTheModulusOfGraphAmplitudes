@@ -31,11 +31,11 @@
         "locator": "Section Eight, page eighteen, first paragraph on maximizing the modulus for a given graph.",
         "path": "README.md",
         "prior_credit": "Joseph Malkoun posed the graph optimization question and defined the amplitude. The same paragraph cites a figure of Atiyah and Sutcliffe for the Atiyah determinant as motivation. Joseph Malkoun 提出图振幅的最大化问题并定义了振幅。同一段引用 Atiyah 与 Sutcliffe 的图示说明 Atiyah 行列式的极值构型所提供的动机。",
-        "revision": "b73e177c4b9bb998030d1ec374b2c349501d7d44",
-        "sha256": "3a6be959832c9fac268bb19dfc4d23a65a56661f53b73fbeb058518cb0a8885b"
+        "revision": "bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
+        "sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2"
       },
       "state": "preparing",
-      "target_digest": "3421b7e79564cc9f596c89bad42218921a026e346193b531944043e495cc2a70"
+      "target_digest": "e0974b1d4f4699d57b728579fb89923d3c3f4602f21756c5cf9ab7a9247be758"
     }
   }
 }
