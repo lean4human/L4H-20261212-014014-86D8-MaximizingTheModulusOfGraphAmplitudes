@@ -27,6 +27,22 @@ $$A_G(x)=
 {\displaystyle\prod_{a\in\Delta}\omega(\psi_a,\psi_{\bar a})}.$$
 The denominator is nonzero because opposite directions give orthogonal eigenvectors. The amplitude is independent of the choices of phases and edge directions.
 
+## Source attribution
+
+Authors: Joseph Malkoun
+
+Location: Section Eight, page eighteen, first paragraph on maximizing the modulus for a given graph.
+
+Joseph Malkoun posed the graph optimization question and defined the amplitude. The same paragraph cites a figure of Atiyah and Sutcliffe for the Atiyah determinant as motivation. Joseph Malkoun 提出图振幅的最大化问题并定义了振幅。同一段引用 Atiyah 与 Sutcliffe 的图示说明 Atiyah 行列式的极值构型所提供的动机。
+
+Previous manuscript commit: `b73e177c4b9bb998030d1ec374b2c349501d7d44`
+
+## 中文题面
+
+给定有限无向简单图 $G$，求一个构型 $x_*\in C_G(\mathbb R^3)$，使 Malkoun 定义的图振幅 $A_G$ 的模达到最大值。解答应根据给定的图给出该构型，并证明它的全局最优性，即
+$$M=|A_G(x_*)|,\qquad |A_G(y)|\le M\quad \forall\,y\in C_G(\mathbb R^3).$$
+若要否证每个图都可达到最大值，可给出一个具体的图，并证明其任意可行构型都无法使振幅的模达到最大值。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

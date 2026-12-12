@@ -9,7 +9,7 @@ def wishpool_target_prop : Prop := by
         change Fintype { a : Fin n × Fin n // G.Adj a.1 a.2 }
         exact Fintype.ofFinite _
       let reverse (a : Arc) : Arc :=
-        ⟨(a.val.2, a.val.1), G.symm a.property⟩
+        ⟨(a.val.2, a.val.1), a.property.symm⟩
       let oriented : Finset Arc :=
         Finset.univ.filter (fun a => a.val.1 < a.val.2)
       let sourcePreserving : Finset (Equiv.Perm Arc) :=
