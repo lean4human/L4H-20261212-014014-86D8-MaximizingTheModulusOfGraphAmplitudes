@@ -24,6 +24,30 @@
           "value": "这个问题研究当目标函数由边的方向决定时，给定图如何决定使振幅模达到最大值的空间顶点构型。"
         }
       },
+      "review": {
+        "boundary_cases": "The coordinate branches cover both directions of a vertical edge. Disconnected graphs, isolated vertices and edgeless graphs remain within the domain. The edgeless objective is one.",
+        "correspondence": {
+          "conclusion": "A feasible witness attains a real value and every feasible placement for that graph has modulus at most that value. The source statement asks to exhibit such a witness for the given graph.",
+          "correspondence": "Finite labels transport an arbitrary finite graph without changing its configuration space or amplitude. Fixing edge orientations by label and choosing nonzero representatives of the eigenlines gives the same normalized value.",
+          "definitions": "Section Two defines the configuration space, ordered edges, positive Pauli eigenspaces, source-preserving permutations and the normalized edge contraction. The finite sum in the target expands that contraction.",
+          "hypotheses": "The input is a finite simple undirected graph. Placements are assignments of three real coordinates per vertex with distinct edge endpoints.",
+          "reviewer": "site-review-GnMSJuBQsNPNAPvGG8GYJQ7oIcexWcDTApZsa5eIido",
+          "scope": "The question ranges over all finite simple undirected graphs and asks for a global maximizer of the modulus. The next paragraph of the paper separately asks for a graph invariant description of the optimal lower bound.",
+          "source_statement": "The first paragraph on page eighteen of Malkoun's third arXiv version asks for configurations maximizing the modulus of the amplitude for a given graph."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the objective directly through the source's Pauli eigenspaces and finite pairings. The target concerns the stated existence and global bound.",
+        "domains": "The Lean graph vertex set is finite, placements are real coordinate functions with three coordinates, the amplitude is complex and the candidate maximum is real.",
+        "evidence": {
+          "audit_sha256": "c5b3c953e96ba0c6248e13f1d0a7181dd25bcf54c520a31542fdba644081bc13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4623aa569dcbe42f2995d866d4c5236e5213c3ea1aebf3aa6551d60ee76dd5c"
+        },
+        "nonvacuity": "Every finite input graph admits a placement with distinct labels on a line. The denominator is nonzero on admissible placements because opposite edge spinors are independent.",
+        "preparer": "site-publication-b73e177c4b9bb998030d1ec374b2c349501d7d44",
+        "reviewer": "site-review-GnMSJuBQsNPNAPvGG8GYJQ7oIcexWcDTApZsa5eIido",
+        "source_sha256": "3a6be959832c9fac268bb19dfc4d23a65a56661f53b73fbeb058518cb0a8885b",
+        "target_digest": "3421b7e79564cc9f596c89bad42218921a026e346193b531944043e495cc2a70"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "b73e177c4b9bb998030d1ec374b2c349501d7d44",
         "sha256": "3a6be959832c9fac268bb19dfc4d23a65a56661f53b73fbeb058518cb0a8885b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3421b7e79564cc9f596c89bad42218921a026e346193b531944043e495cc2a70"
     }
   }
