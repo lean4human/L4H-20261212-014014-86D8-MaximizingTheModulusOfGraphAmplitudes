@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonadjacent vertices, including isolated vertices, may occupy the same point. On an empty vertex set the unique empty placement satisfies the condition.",
+      "clause": "graph-and-configuration",
+      "conclusion": "The admissibility predicate therefore restricts the optimization to the paper’s configuration space. It applies to the witness and each competing configuration.",
+      "definitions": "A finite vertex set can be identified with a finite index type. Mapping its vertices to real triples is the paper’s spatial placement, and adjacency is the undirected edge relation.",
+      "dependencies": "Mathlib supplies simple graphs and finite index types. Section Two on page three gives the configuration space and page seven gives equivariance under relabeling.",
+      "hypotheses": "A simple graph excludes loops and repeated edges. The admissibility implication separates two images precisely when their vertices are adjacent.",
+      "nonvacuity": "Injectively placing vertices at distinct positions on the first coordinate axis supplies at least one admissible placement for every finite graph.",
+      "quantifiers": "The vertex count and graph are universal. The proposed maximizing configuration and every comparison configuration use the same graph and the same vertex type.",
+      "scope_and_credit": "Malkoun’s graph domain includes all finite simple undirected graphs. Connectedness, acyclicity and completeness are not prerequisites for this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges the arc type and the representative set are empty. The unique empty permutation passes the source test.",
+      "clause": "arcs-and-source-permutations",
+      "conclusion": "The finite filters implement the source-preserving group and the chosen directions from Section Two. The replacement adjacency proof yields the same reversed endpoint pair.",
+      "definitions": "The arc type contains the two orderings of each edge. Reversal swaps endpoints, the less-than filter selects one arc per edge, and the permutation filter fixes the first endpoint of each arc.",
+      "dependencies": "The Lean term uses symmetry of adjacency, proof irrelevance for the arc certificate, the finite type of permutations and decidable filters supplied by Mathlib.",
+      "hypotheses": "Symmetry supplies the reversed arc and irreflexivity makes its endpoints distinct. The linear order on vertex labels then chooses exactly one representative of each unordered edge.",
+      "nonvacuity": "The identity permutation always preserves all sources, and every edge has exactly one lower-to-higher direction in the representative set.",
+      "quantifiers": "The graph fixes the arc type and the orientation representatives. Every arc is subject to the source condition in each permutation in the sum.",
+      "scope_and_credit": "The source indices are Malkoun’s first endpoints, not a permutation of graph vertices. Ordering the labels implements his arbitrary choice of one direction per edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper branch covers zero third displacement and the positive vertical axis. The lower branch covers the negative vertical axis. The formulas also cover a vanishing horizontal displacement.",
+      "clause": "direction-and-spinors",
+      "conclusion": "Multiplying either column by the Pauli matrix weighted by the displacement returns the Euclidean length times the column. Dividing by the length gives eigenvalue positive one.",
+      "definitions": "The displacement runs from the source to the destination. The two branches use its Euclidean length and the complex combination of its first two coordinates to represent the positive Pauli eigenline.",
+      "dependencies": "Equations One through Five on page three specify the Pauli matrices and the eigenline. The coordinate check uses the identity between the squared length and the sum of squared displacement coordinates.",
+      "hypotheses": "Adjacent endpoints differ, so the length is positive. The first component of the upper branch or the second component of the lower branch is then strictly positive.",
+      "nonvacuity": "Every admissible arc gets a nonzero spinor. Each may be scaled to unit norm, and its scalar appears once in every full numerator product and in the denominator.",
+      "quantifiers": "For every oriented arc of an admissible placement, the target computes its own spinor from the ordered displacement associated with that arc.",
+      "scope_and_credit": "The spinors represent the eigenlines defined by Malkoun. The formula fixes representatives for computation inside the proposition while preserving the normalized amplitude.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The form may vanish for a permuted pair. For a reverse-arc pair in the denominator each vector is nonzero and the two eigenlines are orthogonal.",
+      "clause": "alternating-pairing",
+      "conclusion": "The expression equals the determinant of the two columns and changes sign when their order is reversed, as required by the edge contractions.",
+      "definitions": "The first coordinate of the first vector multiplies the second of the other vector. The product using the other pair of coordinates is subtracted.",
+      "dependencies": "Equation Seven on page four defines the same alternating bilinear form. The Lean expression uses only complex multiplication and subtraction.",
+      "hypotheses": "The form is complex bilinear, without complex conjugation. Orientation determines the order of the two arguments at an edge.",
+      "nonvacuity": "On the two ordered standard basis vectors the form gives one, and every denominator pairing is nonzero on the feasible set.",
+      "quantifiers": "The alternating pairing takes any two complex coordinate pairs. Its use in the amplitude covers both the original and the permuted spinors.",
+      "scope_and_credit": "This clause identifies the local contraction Malkoun uses in the amplitude. The optimizer neither changes that form nor assumes positivity of its values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graph has no edges, the identity is the only arc permutation, and numerator and denominator are both one. Coincident nonneighbors create no zero edge displacement.",
+      "clause": "normalized-amplitude",
+      "conclusion": "Each numerator term and the denominator use each spinor once, so scaling factors cancel. Reversing a representative contributes the same sign to the numerator and denominator.",
+      "definitions": "The numerator expands source symmetrization followed by edge contractions. The denominator is the product of reverse-arc pairings used to normalize the tensor.",
+      "dependencies": "Equations Eight, Nine and Thirteen and the stated right action give the normalization, permutation sum and contraction order. The equivalent amplitude definition is given in Equation Twelve.",
+      "hypotheses": "For an admissible placement reversing a displacement negates its Pauli matrix, so the spinors for the two directions belong to orthogonal eigenlines and give a nonzero denominator.",
+      "nonvacuity": "There are admissible placements for each graph and the denominator is nonzero at every such placement. Lean’s totalized complex division therefore agrees with ordinary division throughout the compared domain.",
+      "quantifiers": "There is one summand for each source-preserving permutation. Each term contracts the two permuted arcs for every chosen edge, and the denominator uses the corresponding original ordered pairs.",
+      "scope_and_credit": "This is the complex graph amplitude defined in Section Two by Malkoun. The maximization uses its modulus after normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are permitted. For the empty graph or an edgeless graph the constant modulus one attains its maximum, and configurations with collisions at nonedges remain eligible in all cases.",
+      "clause": "maximizing-witness",
+      "conclusion": "The value is attained and every feasible modulus is at most that value. A negation of the universal statement must exhibit a graph where every feasible candidate fails to be a global maximizer.",
+      "definitions": "The norm of the resulting complex amplitude is its real modulus. The proposed value is constrained by equality with the modulus at the proposed configuration.",
+      "dependencies": "The optimization applies to the locally defined amplitude and the real order. The problem’s source is the opening paragraph of Section Eight on page eighteen.",
+      "hypotheses": "The witness must satisfy admissibility. Each upper-bound comparison is conditional on the competing placement satisfying that same admissibility predicate.",
+      "nonvacuity": "The admissible set is inhabited and the candidate is required to realize the value. A bare upper bound or an unattained supremum could not meet the two conjuncts.",
+      "quantifiers": "For each natural vertex count and each graph the target chooses a real value and a placement before quantifying over all admissible comparison placements of that graph.",
+      "scope_and_credit": "Joseph Malkoun asks for a maximizing configuration. A positive solution should exhibit such a configuration for the given graph and verify its global optimality. The Lean proposition tests attainment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7efd5865b9aa97344c6f666152b8f5e5f2cecbae5e9e67c5e583c0a15cce3f69",
+  "repository": "lean4human/L4H-20261212-014014-86D8-MaximizingTheModulusOfGraphAmplitudes",
+  "reviewer_operation": "site-review-Rn6PoKKtlaCEGSN_tOzjxtbBd87oL45DS-a0fxpxkkU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of Section Eight asks for configurations maximizing the modulus for a given graph. Section Two specifies finite simple undirected graphs, admissible placements, arc permutations, Pauli eigenvectors, the skew pairing and its use in normalized edge contractions. The six clauses cover those definitions and the attained value with its upper bound on every admissible competitor. The following paragraph about expressing the optimal lower bound of the modulus poses a separate minimization question.",
+  "source_digest": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple undirected graph. Its configuration space is\n$$C_G(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid \\forall\\,\\{i,j\\}\\in E,\\ x_i\\ne x_j\\}.$$\nVertices with no edge between them may occupy the same point.",
+      "id": "graph-and-configuration",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Arc := { a : Fin n × Fin n // G.Adj a.1 a.2 }\n      letI : Fintype Arc := by\n        change Fintype { a : Fin n × Fin n // G.Adj a.1 a.2 }\n        exact Fintype.ofFinite _\n      let reverse (a : Arc) : Arc :=\n        ⟨(a.val.2, a.val.1), a.property.symm⟩\n      let oriented : Finset Arc :=\n        Finset.univ.filter (fun a => a.val.1 < a.val.2)\n      let sourcePreserving : Finset (Equiv.Perm Arc) :=\n        Finset.univ.filter (fun σ => ∀ a : Arc, (σ a).val.1 = a.val.1)\n      let admissible (x : Fin n → Fin 3 → ℝ) : Prop :=\n        ∀ i j : Fin n, G.Adj i j → x i ≠ x j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $S_G=\\{(i,j)\\mid \\{i,j\\}\\in E\\}$, write $\\bar a=(j,i)$ for the reversal of $a=(i,j)$, and let $P_G$ consist of all permutations of $S_G$ preserving the first vertex of each pair. Choose a set $\\Delta$ containing one direction of each edge.",
+      "id": "arcs-and-source-permutations",
+      "lean_fragment": "      let Arc := { a : Fin n × Fin n // G.Adj a.1 a.2 }\n      letI : Fintype Arc := by\n        change Fintype { a : Fin n × Fin n // G.Adj a.1 a.2 }\n        exact Fintype.ofFinite _\n      let reverse (a : Arc) : Arc :=\n        ⟨(a.val.2, a.val.1), a.property.symm⟩\n      let oriented : Finset Arc :=\n        Finset.univ.filter (fun a => a.val.1 < a.val.2)\n      let sourcePreserving : Finset (Equiv.Perm Arc) :=\n        Finset.univ.filter (fun σ => ∀ a : Arc, (σ a).val.1 = a.val.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a=(i,j)\\in S_G$, let $v_a=(x_j-x_i)/\\lVert x_j-x_i\\rVert_2$. Write $v_a=(v_{a,1},v_{a,2},v_{a,3})$ and let $\\psi_a\\in\\mathbb C^2$ be a unit eigenvector of $\\sum_{k=1}^3 v_{a,k}\\sigma_k$ with eigenvalue $+1$, where\n$$\\sigma_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\n\\sigma_2=\\begin{pmatrix}0&-\\mathrm i\\\\\\mathrm i&0\\end{pmatrix},\\qquad\n\\sigma_3=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$$",
+      "id": "direction-and-spinors",
+      "lean_fragment": "        let spinor (a : Arc) : ℂ × ℂ :=\n          let displacement (coord : Fin 3) : ℝ := x a.val.2 coord - x a.val.1 coord\n          let dx := displacement 0\n          let dy := displacement 1\n          let dz := displacement 2\n          let length := Real.sqrt (dx ^ 2 + dy ^ 2 + dz ^ 2)\n          -- Nonzero Pauli eigenvectors suffice because their scale factors cancel.\n          if 0 ≤ dz then\n            (Complex.ofReal (length + dz), Complex.mk dx dy)\n          else\n            (Complex.mk dx (-dy), Complex.ofReal (length - dz))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\omega(u,w)=u_1w_2-u_2w_1$, the normalized amplitude is",
+      "id": "alternating-pairing",
+      "lean_fragment": "      let omega (u v : ℂ × ℂ) : ℂ :=\n        u.1 * v.2 - u.2 * v.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_G(x)=\n\\frac{\\displaystyle\\sum_{\\pi\\in P_G}\\ \\prod_{a\\in\\Delta}\n\\omega(\\psi_{\\pi(a)},\\psi_{\\pi(\\bar a)})}\n{\\displaystyle\\prod_{a\\in\\Delta}\\omega(\\psi_a,\\psi_{\\bar a})}.$$\nThe denominator is nonzero because opposite directions give orthogonal eigenvectors. The amplitude is independent of the choices of phases and edge directions.",
+      "id": "normalized-amplitude",
+      "lean_fragment": "        (sourcePreserving.sum fun σ =>\n          oriented.prod fun a => omega (spinor (σ a)) (spinor (σ (reverse a)))) /\n        (oriented.prod fun a => omega (spinor a) (spinor (reverse a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given a finite simple undirected graph $G$, find a configuration $x_*\\in C_G(\\mathbb R^3)$ that maximizes the modulus of Malkoun's graph amplitude $A_G$. A construction should give the configuration for the input graph and prove its global optimality as expressed by\n$$M=|A_G(x_*)|,\\qquad |A_G(y)|\\le M\\quad \\forall\\,y\\in C_G(\\mathbb R^3).$$\nUniversal attainment can also be refuted by exhibiting a graph and proving that no admissible configuration of that graph maximizes the modulus.",
+      "id": "maximizing-witness",
+      "lean_fragment": "      ∃ (maximum : ℝ) (x : Fin n → Fin 3 → ℝ),\n        admissible x ∧ ‖amplitude x‖ = maximum ∧\n          ∀ y : Fin n → Fin 3 → ℝ, admissible y → ‖amplitude y‖ ≤ maximum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses global maximum attainment by requiring a placement of the given graph and a value it realizes. Every admissible placement of that graph must have amplitude modulus at most that value.",
+      "credit": "Joseph Malkoun defined the graph amplitude and posed the maximization question. He cited a figure by Michael Atiyah and Paul Sutcliffe depicting extremal configurations for the Atiyah determinant as motivation.",
+      "motivation": "Malkoun extends the geometry of the Atiyah determinant to finite graphs. The question asks which spatial placements of the vertices maximize the modulus of the resulting amplitude, whose inputs are the directions of the edges.",
+      "statement": "Given a finite simple undirected graph $G$, find a configuration $x_*\\in C_G(\\mathbb R^3)$ that maximizes the modulus of Malkoun's graph amplitude $A_G$. A construction should give the configuration for the input graph and prove its global optimality as expressed by\n$$M=|A_G(x_*)|,\\qquad |A_G(y)|\\le M\\quad \\forall\\,y\\in C_G(\\mathbb R^3).$$\nUniversal attainment can also be refuted by exhibiting a graph and proving that no admissible configuration of that graph maximizes the modulus.",
+      "title": "Configurations maximizing the modulus of a graph amplitude"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求给出给定图的一个可行构型和该构型达到的振幅模，并证明同一图的每个可行构型的振幅模都不超过这个值。",
+      "credit": "Joseph Malkoun 定义了图振幅并提出最大化问题。他引用 Michael Atiyah 和 Paul Sutcliffe 展示 Atiyah 行列式极值构型的图，作为研究动机。",
+      "motivation": "Joseph Malkoun 将 Atiyah 行列式的几何问题推广到有限图。图振幅取决于各边的方向，原问题研究给定图的哪些空间顶点构型能使振幅的模达到最大。",
+      "statement": "给定有限无向简单图 $G$，求一个构型 $x_*\\in C_G(\\mathbb R^3)$，使 Malkoun 定义的图振幅 $A_G$ 的模达到最大值。解答应根据给定的图给出该构型，并证明它的全局最优性，即\n$$M=|A_G(x_*)|,\\qquad |A_G(y)|\\le M\\quad \\forall\\,y\\in C_G(\\mathbb R^3).$$\n若要否证每个图都可达到最大值，可给出一个具体的图，并证明其任意可行构型都无法使振幅的模达到最大值。",
+      "title": "使图振幅模最大的构型"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014014-86D8-MaximizingTheModulusOfGraphAmplitudes",
+  "review_scope": {
+    "boundary_cases": "Adjacent collisions are outside the feasible space. Nonadjacent collisions are permitted. An empty edge set has the identity arc permutation and empty products, so its amplitude is one, including for the empty vertex set.",
+    "correspondence": {
+      "conclusion": "For each graph an admissible configuration realizes a real value bounding the amplitude modulus of every admissible configuration of the same graph.",
+      "correspondence": "Relabeling gives the finite Lean vertex type. The stored expression expands the normalized tensor contractions into a sum over source-preserving permutations of products of alternating pairings.",
+      "definitions": "Section Two defines admissibility on adjacent endpoints, directed arcs, the permutations fixing each source, Pauli eigenvectors, the alternating complex pairing and the normalized edge contractions.",
+      "hypotheses": "The graph is finite, simple and undirected. A placement maps every vertex into three-dimensional real space and separates the endpoints of all edges.",
+      "reviewer": "site-review-Rn6PoKKtlaCEGSN_tOzjxtbBd87oL45DS-a0fxpxkkU",
+      "scope": "The written statement asks for a maximizing configuration for the input graph. The proposition records existence of a witness and its global optimality. The source specifies neither an algorithm nor an enumeration of all maximizers.",
+      "source_statement": "Joseph Malkoun asks in the opening paragraph on page eighteen of Section Eight of version three for configurations that maximize the amplitude modulus for a given graph."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines the finite geometry and amplitude locally. The mathematical comparison uses Malkoun’s definitions and the transformation under relabeling in Section Two.",
+    "domains": "The target ranges over all natural vertex counts, simple graphs on those vertices, maps into real triples, complex amplitudes and real moduli.",
+    "nonvacuity": "Placing each vertex at its natural label on the first coordinate axis gives an admissible placement for every graph. The maximizing witness is required to be admissible in its own right.",
+    "preparer": "site-publication-bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
+    "reviewer": "site-review-Rn6PoKKtlaCEGSN_tOzjxtbBd87oL45DS-a0fxpxkkU",
+    "source_sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2",
+    "target_digest": "e0974b1d4f4699d57b728579fb89923d3c3f4602f21756c5cf9ab7a9247be758"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Section Eight, page eighteen, first paragraph on maximizing the modulus for a given graph.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun posed the graph optimization question and defined the amplitude. The same paragraph cites a figure of Atiyah and Sutcliffe for the Atiyah determinant as motivation. Joseph Malkoun 提出图振幅的最大化问题并定义了振幅。同一段引用 Atiyah 与 Sutcliffe 的图示说明 Atiyah 行列式的极值构型所提供的动机。",
+    "revision": "bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
+    "sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2"
+  },
+  "source_digest": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2",
+  "sources": {
+    "README.md": {
+      "sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Arc := { a : Fin n × Fin n // G.Adj a.1 a.2 }\n      letI : Fintype Arc := by\n        change Fintype { a : Fin n × Fin n // G.Adj a.1 a.2 }\n        exact Fintype.ofFinite _\n      let reverse (a : Arc) : Arc :=\n        ⟨(a.val.2, a.val.1), a.property.symm⟩\n      let oriented : Finset Arc :=\n        Finset.univ.filter (fun a => a.val.1 < a.val.2)\n      let sourcePreserving : Finset (Equiv.Perm Arc) :=\n        Finset.univ.filter (fun σ => ∀ a : Arc, (σ a).val.1 = a.val.1)\n      let admissible (x : Fin n → Fin 3 → ℝ) : Prop :=\n        ∀ i j : Fin n, G.Adj i j → x i ≠ x j\n      let omega (u v : ℂ × ℂ) : ℂ :=\n        u.1 * v.2 - u.2 * v.1\n      let amplitude (x : Fin n → Fin 3 → ℝ) : ℂ :=\n        let spinor (a : Arc) : ℂ × ℂ :=\n          let displacement (coord : Fin 3) : ℝ := x a.val.2 coord - x a.val.1 coord\n          let dx := displacement 0\n          let dy := displacement 1\n          let dz := displacement 2\n          let length := Real.sqrt (dx ^ 2 + dy ^ 2 + dz ^ 2)\n          -- Nonzero Pauli eigenvectors suffice because their scale factors cancel.\n          if 0 ≤ dz then\n            (Complex.ofReal (length + dz), Complex.mk dx dy)\n          else\n            (Complex.mk dx (-dy), Complex.ofReal (length - dz))\n        (sourcePreserving.sum fun σ =>\n          oriented.prod fun a => omega (spinor (σ a)) (spinor (σ (reverse a)))) /\n        (oriented.prod fun a => omega (spinor a) (spinor (reverse a)))\n      ∃ (maximum : ℝ) (x : Fin n → Fin 3 → ℝ),\n        admissible x ∧ ‖amplitude x‖ = maximum ∧\n          ∀ y : Fin n → Fin 3 → ℝ, admissible y → ‖amplitude y‖ ≤ maximum\n",
+    "state": "preparing",
+    "target_digest": "e0974b1d4f4699d57b728579fb89923d3c3f4602f21756c5cf9ab7a9247be758"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题研究当目标函数由边的方向决定时，给定图如何决定使振幅模达到最大值的空间顶点构型。"
         }
       },
+      "review": {
+        "boundary_cases": "Adjacent collisions are outside the feasible space. Nonadjacent collisions are permitted. An empty edge set has the identity arc permutation and empty products, so its amplitude is one, including for the empty vertex set.",
+        "correspondence": {
+          "conclusion": "For each graph an admissible configuration realizes a real value bounding the amplitude modulus of every admissible configuration of the same graph.",
+          "correspondence": "Relabeling gives the finite Lean vertex type. The stored expression expands the normalized tensor contractions into a sum over source-preserving permutations of products of alternating pairings.",
+          "definitions": "Section Two defines admissibility on adjacent endpoints, directed arcs, the permutations fixing each source, Pauli eigenvectors, the alternating complex pairing and the normalized edge contractions.",
+          "hypotheses": "The graph is finite, simple and undirected. A placement maps every vertex into three-dimensional real space and separates the endpoints of all edges.",
+          "reviewer": "site-review-Rn6PoKKtlaCEGSN_tOzjxtbBd87oL45DS-a0fxpxkkU",
+          "scope": "The written statement asks for a maximizing configuration for the input graph. The proposition records existence of a witness and its global optimality. The source specifies neither an algorithm nor an enumeration of all maximizers.",
+          "source_statement": "Joseph Malkoun asks in the opening paragraph on page eighteen of Section Eight of version three for configurations that maximize the amplitude modulus for a given graph."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines the finite geometry and amplitude locally. The mathematical comparison uses Malkoun’s definitions and the transformation under relabeling in Section Two.",
+        "domains": "The target ranges over all natural vertex counts, simple graphs on those vertices, maps into real triples, complex amplitudes and real moduli.",
+        "evidence": {
+          "audit_sha256": "b1994f101c90405a217b9c6322a94b8eb4d150eb9ccc5d8aa40950f89183f7e0",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7efd5865b9aa97344c6f666152b8f5e5f2cecbae5e9e67c5e583c0a15cce3f69"
+        },
+        "nonvacuity": "Placing each vertex at its natural label on the first coordinate axis gives an admissible placement for every graph. The maximizing witness is required to be admissible in its own right.",
+        "preparer": "site-publication-bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
+        "reviewer": "site-review-Rn6PoKKtlaCEGSN_tOzjxtbBd87oL45DS-a0fxpxkkU",
+        "source_sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2",
+        "target_digest": "e0974b1d4f4699d57b728579fb89923d3c3f4602f21756c5cf9ab7a9247be758"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "bc3b93d1fee0daa329bfb2ada3cb5a5261a11bab",
         "sha256": "4365978d281a50d20afa99a0c70e0b27b61194de78b8fb3dcff553861cdcfcb2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0974b1d4f4699d57b728579fb89923d3c3f4602f21756c5cf9ab7a9247be758"
     }
   }
