@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014014-86D8-MaximizingTheModulusOfGraphAmplitudes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given a finite simple undirected graph $G$, find a configuration $x_*\\in C_G(\\mathbb R^3)$ that maximizes the modulus of Malkoun's graph amplitude $A_G$. A construction should give the configuration for the input graph and prove its global optimality as expressed by\n$$M=|A_G(x_*)|,\\qquad |A_G(y)|\\le M\\quad \\forall\\,y\\in C_G(\\mathbb R^3).$$\nUniversal attainment can also be refuted by exhibiting a graph and proving that no admissible configuration of that graph maximizes the modulus.",
+          "title": "Configurations maximizing the modulus of a graph amplitude",
+          "value": "The problem asks how the graph determines an extremal spatial placement of its vertices under an objective built from the directions of its edges."
+        },
+        "zh": {
+          "statement": "给定有限无向简单图 $G$，求一个构型 $x_*\\in C_G(\\mathbb R^3)$，使 Malkoun 定义的图振幅 $A_G$ 的模达到最大值。解答应根据给定的图给出该构型，并证明它的全局最优性，即\n$$M=|A_G(x_*)|,\\qquad |A_G(y)|\\le M\\quad \\forall\\,y\\in C_G(\\mathbb R^3).$$\n若要否证每个图都可达到最大值，可给出一个具体的图，并证明其任意可行构型都无法使振幅的模达到最大值。",
+          "title": "使图振幅模最大的构型",
+          "value": "这个问题研究当目标函数由边的方向决定时，给定图如何决定使振幅模达到最大值的空间顶点构型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Section Eight, page eighteen, first paragraph on maximizing the modulus for a given graph.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun posed the graph optimization question and defined the amplitude. The same paragraph cites a figure of Atiyah and Sutcliffe for the Atiyah determinant as motivation. Joseph Malkoun 提出图振幅的最大化问题并定义了振幅。同一段引用 Atiyah 与 Sutcliffe 的图示说明 Atiyah 行列式的极值构型所提供的动机。",
+        "revision": "b73e177c4b9bb998030d1ec374b2c349501d7d44",
+        "sha256": "3a6be959832c9fac268bb19dfc4d23a65a56661f53b73fbeb058518cb0a8885b"
+      },
+      "state": "preparing",
+      "target_digest": "3421b7e79564cc9f596c89bad42218921a026e346193b531944043e495cc2a70"
+    }
+  }
 }
