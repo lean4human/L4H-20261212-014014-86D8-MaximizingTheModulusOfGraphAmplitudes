@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may be disconnected or have isolated vertices. The zero-vertex case permits the empty assignment.",
+      "clause": "graph-and-configuration",
+      "conclusion": "The witness and every competitor in the global comparison belong to the same graph configuration space.",
+      "definitions": "A configuration assigns three real coordinates to each vertex. The admissibility predicate is the assignment constraint on the configuration space.",
+      "dependencies": "The Mathlib simple graph type provides adjacency, symmetry and looplessness. Finite coordinate functions represent Euclidean three-space.",
+      "hypotheses": "The adjacent vertices of each edge must have different coordinate vectors. An assignment may give the same point to two nonadjacent vertices.",
+      "nonvacuity": "Sending each finite vertex label to a point with that label as its first coordinate gives an admissible configuration on each graph.",
+      "quantifiers": "The outer binders range over every natural vertex count and every simple graph on the resulting finite vertex set.",
+      "scope_and_credit": "Malkoun defines the configuration space on page three immediately before the first numbered equation in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has an empty arc set, an empty representative set and exactly one permutation of that set.",
+      "clause": "arcs-and-source-permutations",
+      "conclusion": "The numerator uses all permutations preserving the first endpoint of each arc and both products use one oriented representative of each edge.",
+      "definitions": "Arc reversal exchanges the ordered endpoints. The selected arc set uses increasing vertex labels, and the permutation set is obtained by filtering all bijections of the arc type.",
+      "dependencies": "Finite adjacency subtypes and permutations supply the finite index sets. The ordering of labels implements the orientation choice.",
+      "hypotheses": "Graph symmetry supplies reverse arcs and looplessness guarantees that exactly one of the two directions is increasing.",
+      "nonvacuity": "The identity permutation preserves the first endpoint for every arc and belongs to the summation regardless of graph size.",
+      "quantifiers": "The arc type ranges over both ordered adjacency pairs for every edge. The permutation filter applies to every arc.",
+      "scope_and_credit": "Section Two on page four defines the arc set, the source-preserving group and the arbitrary choice of one direction per edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign split covers both axial directions and includes zero vertical difference in the first branch. Nonadjacent coincidences introduce no spinors.",
+      "clause": "direction-and-spinors",
+      "conclusion": "The first branch supplies the first nonzero column of the unnormalized Pauli matrix plus its positive eigenvalue times the identity. The second branch uses the second column of that same matrix.",
+      "definitions": "Lean uses end minus start in three coordinates and takes its Euclidean length. Multiplying the directional Pauli matrix by this length preserves its positive eigenspace.",
+      "dependencies": "The coordinate formulas use real square root and complex arithmetic from Mathlib. Their matrix entries follow the Pauli sign convention in the source.",
+      "hypotheses": "The endpoints differ on each edge. The edge length is strictly positive, and the chosen branch has a strictly positive real first or second component.",
+      "nonvacuity": "Every adjacent pair in an admissible configuration has a nonzero displacement and the associated Hermitian matrix has a one-dimensional positive eigenspace.",
+      "quantifiers": "For each admissible placement and every directed edge, the source associates a unit eigenvector in the positive Pauli eigenspace.",
+      "scope_and_credit": "Malkoun gives the three Pauli matrices, the unit direction and its positive eigenvector in the first five equations of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dependent arguments can make a numerator factor vanish. Each opposite-direction pair used in the denominator is linearly independent.",
+      "clause": "alternating-pairing",
+      "conclusion": "The resulting scalar is the bilinear determinant specified in the source. Its sign reverses when the two vectors are exchanged.",
+      "definitions": "The complex pair operation is the product of the first and second entries in forward order minus their product in reverse order.",
+      "dependencies": "The operation uses multiplication and subtraction in the Mathlib complex field and requires no conjugation.",
+      "hypotheses": "The two arguments are vectors in complex two-space. Each unordered edge determines the order of the arguments through the chosen direction.",
+      "nonvacuity": "The first and second coordinate basis vectors pair to one, and the two orthogonal nonzero spinors in each denominator factor pair to a nonzero scalar.",
+      "quantifiers": "The same complex alternating form is used for each pair of vectors contracted at an oriented edge.",
+      "scope_and_credit": "The alternating form is Malkoun's Equation Seven on page four. The frozen formula renames the second vector and keeps the entry order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In an edgeless graph the empty products have value one and the identity is the unique permutation, giving amplitude one.",
+      "clause": "normalized-amplitude",
+      "conclusion": "Each permutation uses every arc vector once, so nonzero rescalings cancel with those in the denominator. Reversing an edge gives matching signs in numerator and denominator.",
+      "definitions": "The numerator multiplies pairings of the permuted spinors and sums the products. The denominator multiplies the corresponding pairings of the original spinors.",
+      "dependencies": "The right action in Section Two places the spinor indexed by the permuted arc in the current slot. Finite sums and products expand its symmetrization and contractions.",
+      "hypotheses": "For an edge and its reverse, the two spinors are nonzero eigenvectors of the same Hermitian Pauli matrix with opposite eigenvalues and are therefore independent.",
+      "nonvacuity": "Independence on every opposite-direction pair makes every denominator factor nonzero on admissible assignments. This includes the empty product with value one.",
+      "quantifiers": "The calculation is for each admissible configuration. Each summand is indexed by a first-endpoint-preserving bijection and each product is across one representative of every edge.",
+      "scope_and_credit": "The ratio unfolds Malkoun's Equations Eight, Nine and Thirteen on pages four and five, which agree with Equation Twelve. It defines the objective used in the question on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties among placements are allowed, and the fixed candidate may be any attained modulus. Edgeless graphs have a constant objective, including on the empty assignment.",
+      "clause": "maximizing-witness",
+      "conclusion": "A witness attains the stated real candidate exactly and all admissible competitors have modulus at most that candidate. The negation asserts a graph with no maximizing placement.",
+      "definitions": "The comparison uses the norm of the normalized complex graph amplitude and the admissibility predicate for that graph.",
+      "dependencies": "The target uses only the defined configuration predicate, the normalized amplitude and the usual real comparison on complex norms.",
+      "hypotheses": "Both the maximizing witness and each competitor to which the upper bound is applied are admissible placements.",
+      "nonvacuity": "Distinct coordinate labels give a feasible assignment for each finite graph. A proposed witness must attain the same value used in the global comparison.",
+      "quantifiers": "The graph and vertex count are fixed before the existential real value and placement. The competitor quantifier ranges over all placements for that same graph after the witness has been selected.",
+      "scope_and_credit": "The first paragraph on page eighteen poses Malkoun's maximization question. The frozen prose asks for a placement for the input graph and the target checks its feasibility and global optimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4623aa569dcbe42f2995d866d4c5236e5213c3ea1aebf3aa6551d60ee76dd5c",
+  "repository": "lean4human/L4H-20261212-014014-86D8-MaximizingTheModulusOfGraphAmplitudes",
+  "reviewer_operation": "site-review-GnMSJuBQsNPNAPvGG8GYJQ7oIcexWcDTApZsa5eIido",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Malkoun's statement on page eighteen concerns finding a placement maximizing the modulus for the given finite simple undirected graph. The audit accounts for the graph and placement domain, every ingredient of the normalized amplitude defined in Section Two, and the attaining witness with its global upper bound. The nearby lower-bound question, the connected-graph real-part conjecture and the matrix conjecture are independent of this maximum. The paper's Atiyah determinant illustration is credited as motivation.",
+  "source_digest": "3a6be959832c9fac268bb19dfc4d23a65a56661f53b73fbeb058518cb0a8885b",
+  "target_id": "proposition"
+}
